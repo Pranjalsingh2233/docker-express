@@ -6,12 +6,12 @@ const MongoClient = require("mongodb").MongoClient;
 const PORT = 3030;
 app.use(express.urlencoded({ extended: true }));
 
+const MONGO_URL = "mongodb://pranjal:pranjal@localhost:27017";
+const client = new MongoClient(MONGO_URL);
+
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
-
-const MONGO_URL = "mongodb://admin=pass@localhost:27017";
-const client = new MongoClient(MONGO_URL);
 
 app.get("/getUsers", async (req, res) => {
   await client.connect(URL);

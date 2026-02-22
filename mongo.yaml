@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo
+    ports:
+    - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: pranjal
+      MONGO_INITDB_ROOT_PASSWORD: pranjal
+
+  mongo-express:
+    image: mongo-express
+    ports:
+    - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: pranjal
+      ME_CONFIG_MONGODB_ADMINPASSWORD: pranjal
+      ME_CONFIG_MONGODB_URL: mongodb://pranjal:pranjal@mongo:27017/
+
